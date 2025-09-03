@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Selam • Tanışma Formu</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --muted: #94a3b8;
+        --text: #e5e7eb;
+        --accent: #22c55e;
+        --accent-2: #60a5fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100dvh; display: grid; place-items: center;
+        background: radial-gradient(1200px 800px at 20% 0%, #111827, var(--bg)) fixed;
+        color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system,
+          Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .wrap { width: min(920px, 92vw); padding: 24px; }
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        backdrop-filter: blur(6px);
+      }
+      .title { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; }
+      .muted { color: var(--muted); margin: 0 0 20px; }
+      label { font-size: 14px; color: #cbd5e1; display: block; margin: 8px 0 6px; }
+      input[type="text"], input[type="number"], textarea {
+        width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12);
+        background: #0b1220; color: var(--text); outline: none; transition: border-color .2s, box-shadow .2s;
+      }
+      textarea { resize: vertical; min-height: 84px; }
+      input:focus, textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(96,165,250,.15); }
+      .btn {
+        appearance: none; border: 0; border-radius: 14px; padding: 12px 16px; font-weight: 600; cursor: pointer;
+        background: linear-gradient(135deg, var(--accent), #16a34a); color: #03150b; box-shadow: 0 8px 24px rgba(34,197,94,.35);
+        transition: transform .06s ease, filter .2s ease; font-size: 16px;
+      }
+      .btn:hover { filter: brightness(1.05); }
+      .btn:active { transform: translateY(1px); }
+      .btn-secondary { background: #0b1220; color: #d1d5db; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+      .hidden { display: none; }
+      .badge { display:inline-flex; gap:8px; align-items:center; padding:.35rem .6rem; border-radius: 999px; font-size:12px;
+               background: rgba(96,165,250,.12); color:#bfdbfe; border:1px solid rgba(96,165,250,.25); }
+      .hint { font-size: 12px; color: #9ca3af; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Selam Ekranı -->
+      <section id="helloCard" class="card">
+        <div class="badge" aria-hidden="true">👋 İlk adım</div>
+        <h1 class="title">Selam</h1>
+        <p class="muted">Tanışalım mı? Aşağıdaki butona tıklayınca küçük bir form açılacak.</p>
+        <div class="actions">
+          <button id="startBtn" class="btn" type="button">Selam</button>
+        </div>
+      </section>
+
+      <!-- Form Ekranı -->
+      <section id="formCard" class="card hidden" aria-hidden="true">
+        <div class="badge" aria-hidden="true">📝 Tanışma Formu</div>
+        <h2 class="title" style="font-size:clamp(22px,3vw,28px)">Seni tanıyalım</h2>
+
+        <form action="https://formsubmit.co/konat1905@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_subject" value="Yeni Tanışma Formu">
+          <input type="hidden" name="_next" value="https://teşekkür-sayfan.com">
+
+          <!-- yaş -->
+          <label for="yas">Yaşın kaç?</label>
+          <input type="number" id="yas" name="Yaş" required />
+
+          <!-- film dizi -->
+          <label for="film">Sevdiğin film ya da dizi?</label>
+          <input type="text" id="film" name="Film/Dizi" required />
+
+          <!-- müzik -->
+          <label for="muzik">Dinlemeyi en çok sevdiğin müzik türü?</label>
+          <input type="text" id="muzik" name="Müzik Türü" required />
+
+          <!-- hayal -->
+          <label for="hayal">Hayallerinden biri nedir?</label>
+          <textarea id="hayal" name="Hayal" required></textarea>
+
+          <!-- arkadaş özelliği -->
+          <label for="ozellik">Bir arkadaşında en çok aradığın özellik ne?</label>
+          <textarea id="ozellik" name="Arkadaş Özelliği" required></textarea>
+
+          <div class="actions">
+            <button type="submit" class="btn">Gönder</button>
+            <button type="reset" class="btn btn-secondary">Temizle</button>
+          </div>
+
+          <p class="hint">Gönder butonuna tıklayınca cevapların bana iletilecek.</p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const startBtn = document.getElementById("startBtn");
+      const helloCard = document.getElementById("helloCard");
+      const formCard = document.getElementById("formCard");
+
+      startBtn.addEventListener("click", () => {
+        helloCard.classList.add("hidden");
+        formCard.classList.remove("hidden");
+      });
+    </script>
+  </body>
+</html>
